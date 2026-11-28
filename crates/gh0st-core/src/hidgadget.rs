@@ -20,8 +20,8 @@ pub const HIDG_CLASS: &str = "/sys/class/hidg";
 /// use. Nothing here names the device or the person: the serial is fixed.
 const VENDOR: &str = "0x1d6b";
 const PRODUCT: &str = "0x0104";
-const MANUFACTURER: &str = "Gh0st";
-const PRODUCT_NAME: &str = "Gh0st Keyboard";
+const MANUFACTURER: &str = "Condeputer";
+const PRODUCT_NAME: &str = "Condeputer Keyboard";
 const SERIAL: &str = "gh0st";
 
 pub struct Function {

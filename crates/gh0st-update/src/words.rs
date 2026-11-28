@@ -5,7 +5,7 @@ use gh0st_core::update::{Group, Package, State, is_kernel_set};
 
 pub fn group_name(g: Group) -> &'static str {
     match g {
-        Group::Gh0st => "Gh0st OS",
+        Group::Gh0st => "Condeputer OS",
         Group::Security => "Security",
         Group::System => "System",
     }
@@ -44,7 +44,7 @@ pub fn group_note(packages: &[&Package]) -> String {
             parts.insert(
                 0,
                 format!(
-                    "Gh0st {} → {}",
+                    "Condeputer {} → {}",
                     short_version(&p.from),
                     short_version(&p.to)
                 ),
@@ -115,7 +115,7 @@ pub fn unused(n: usize) -> String {
 /// The caption of the up-to-date screen: the version and the last check.
 pub fn current_note(st: &State, gh0st: &str, now: u64, h24: bool) -> String {
     let mut s = format!(
-        "Gh0st {} · {}",
+        "Condeputer {} · {}",
         short_version(gh0st),
         channel_name(&st.channel)
     );
@@ -177,7 +177,7 @@ mod tests {
         let t = pkg("gh0st-term", "", "0.5.0");
         assert_eq!(
             group_note(&[&t, &k, &m, &g]),
-            "Gh0st 0.4.1 → 0.5.0, gh0st-term, kernel 6.18.60"
+            "Condeputer 0.4.1 → 0.5.0, gh0st-term, kernel 6.18.60"
         );
     }
 

@@ -7,7 +7,7 @@ use gh0st_core::update::size_text;
 /// Help's About section.
 pub const ABOUT: &str = "The Store lists every app in M5Stack's catalog, \
 read straight from M5. Each download must match the SHA-256 M5 gives for \
-it. Gh0st doesn't review the apps. Each runs in its own sandbox, apart from \
+it. Condeputer doesn't review the apps. Each runs in its own sandbox, apart from \
 your secrets and other apps. No account, no device ID.";
 
 /// Asked before installing apps named like a system package: what the
@@ -79,7 +79,7 @@ pub fn outcome(o: Outcome, op: &str, title: &str) -> String {
         Outcome::Clock => "The clock is behind: set it in Settings".into(),
         Outcome::Checksum => format!("{title} didn't match the list. Nothing changed"),
         Outcome::Changed => format!("{title} changed. Try again"),
-        Outcome::Depends => format!("{title} needs a package Gh0st OS lacks"),
+        Outcome::Depends => format!("{title} needs a package Condeputer OS lacks"),
         Outcome::Locked => "Another install is running. Try again soon".into(),
         Outcome::Space => "Not enough space".into(),
         Outcome::Battery => "Battery low: charge to install".into(),

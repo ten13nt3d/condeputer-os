@@ -1,4 +1,4 @@
-# The device gets Debian from Debian and the rest from the Gh0st OS repo
+# The device gets Debian from Debian and the rest from the Condeputer OS repo
 # (gh0st.sources). The daily check only looks; nothing installs until
 # the user says so (docs/updates.md).
 Types: deb

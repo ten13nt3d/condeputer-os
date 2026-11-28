@@ -78,9 +78,9 @@ Only systemd runs them, as root.
    again. The install reads the same pins. Our own packages update as
    usual.
 7. `apt-get -s autoremove` lists the unused packages (below).
-8. Each package lands in a group: Gh0st OS (origin Gh0st), Security
+8. Each package lands in a group: Condeputer OS (origin Gh0st), Security
    (Debian-Security) or System. It also gets a restart: the device for the
-   kernel set, `libc6`, `systemd`, `libsystemd0`, `udev` and `dbus`, Gh0st
+   kernel set, `libc6`, `systemd`, `libsystemd0`, `udev` and `dbus`, Condeputer
    for `gh0st`. Other packages, `gh0st-term` included, need none.
 9. Writes the state and posts, replaces or removes the notices.
 10. The daily run then refreshes the Store's app list under the same lock,
@@ -212,7 +212,7 @@ watches always have a target.
 | Never checked | Not checked yet | check | |
 | Checking | a moving bar, the source | | 6 Stop |
 | Up to date | the version, when it last checked | check | |
-| Ready | the count and size, then a row each for Gh0st OS, Security and System (one line each when their notes don't fit) | install | 5 Check, 7 List |
+| Ready | the count and size, then a row each for Condeputer OS, Security and System (one line each when their notes don't fit) | install | 5 Check, 7 List |
 | Downloading | a bar, MB of MB, the steps | | 6 Stop |
 | Installing | a bar, the package, n of m | | |
 | Done | what changed | restart | |
@@ -223,7 +223,7 @@ watches always have a target.
 - With the kernel set in the list, the battery under 30% and no charger,
   Install is not offered. The screen says why and how much charge there is.
 - Restart reboots the device when the kernel set, libc, systemd, udev or
-  D-Bus changed. When only Gh0st changed it restarts Gh0st, which closes
+  D-Bus changed. When only Condeputer changed it restarts Condeputer, which closes
   open apps and locks the screen; the screen says so first.
 - 7 List shows the packages by group, each with its versions and size. Enter
   opens one.

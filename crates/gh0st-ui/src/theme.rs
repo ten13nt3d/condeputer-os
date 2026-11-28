@@ -463,6 +463,48 @@ pub struct Theme {
     pub f: Fonts,
 }
 
+/// Our own: deep forest, a mint accent.
+pub const CONDE0: Palette = Palette {
+    name: "CONDE0",
+    bg: hex("#0a0f0c"),
+    surface: hex("#14261e"),
+    fg: hex("#e6f5ec"),
+    muted: hex("#9ab0a4"),
+    accent: hex("#03d49c"),
+    accent_fg: hex("#06130d"),
+    info: hex("#5fd0e8"),
+    warning: hex("#e0b341"),
+    critical: hex("#ff5c5c"),
+    ok: hex("#03d49c"),
+    border: hex("#2a4a3a"),
+    tints: [
+        hex("#03d49c"),
+        hex("#5fd0e8"),
+        hex("#e0b341"),
+        hex("#ff5c5c"),
+        hex("#b48ef0"),
+        hex("#f0a35e"),
+    ],
+    ansi: [
+        hex("#0a0f0c"),
+        hex("#ff5c5c"),
+        hex("#03d49c"),
+        hex("#e0b341"),
+        hex("#5fa8e8"),
+        hex("#b48ef0"),
+        hex("#4e8c78"),
+        hex("#c8d8cf"),
+        hex("#4f665a"),
+        hex("#ff8f96"),
+        hex("#72f0b8"),
+        hex("#f5d88a"),
+        hex("#8cc4f5"),
+        hex("#cdb0f7"),
+        hex("#8ce2f2"),
+        hex("#f2fbf6"),
+    ],
+};
+
 /// pt35's Mint on charcoal, kept so both devices look like one family.
 pub const MINT: Palette = Palette {
     name: "Mint",
@@ -1032,6 +1074,7 @@ pub const TOKYO_NIGHT: Palette = Palette {
 /// Ours first, then the popular schemes by name. Each keeps its upstream
 /// colours except where a role moved to pass the contrast rules; those say so.
 pub const PALETTES: &[Palette] = &[
+    CONDE0,
     MINT,
     NORD,
     PAPER,
@@ -1071,9 +1114,9 @@ pub fn palette_dirs() -> Vec<std::path::PathBuf> {
     dirs
 }
 
-/// The palette `gh0st.palette` names, or Mint.
+/// The palette `gh0st.palette` names, or CONDE0.
 pub fn named(name: Option<&str>) -> Palette {
-    name.and_then(find).unwrap_or(MINT)
+    name.and_then(find).unwrap_or(CONDE0)
 }
 
 /// The value of `gh0st.palette`: a built-in, else a scheme file by that
@@ -1120,7 +1163,7 @@ pub fn all() -> Vec<Palette> {
 }
 
 /// Reads a scheme: one `role = #rrggbb` a line, `#` comments. `base = nord`
-/// starts from a built-in (Mint if not given); any role left out keeps the
+/// starts from a built-in (CONDE0 if not given); any role left out keeps the
 /// base's. Roles: bg surface fg muted accent accent_fg info warning critical
 /// ok border, tint1 to tint6, ansi0 to ansi15. Refused when its text would
 /// not read on its own background.
@@ -1141,7 +1184,7 @@ pub fn parse_palette(text: &str, name: &str) -> Result<Palette, String> {
             palette(v).ok_or(format!("no built-in palette {v}"))
         })
         .transpose()?
-        .unwrap_or(MINT);
+        .unwrap_or(CONDE0);
     let mut p = base;
     p.name = intern(name);
     for (k, v) in lines {
@@ -1697,7 +1740,7 @@ impl Theme {
 
 impl Default for Theme {
     fn default() -> Theme {
-        Theme::new(MINT)
+        Theme::new(CONDE0)
     }
 }
 
@@ -1812,5 +1855,12 @@ mod tests {
     fn every_palette_keeps_text_readable() {
         let bad: Vec<String> = PALETTES.iter().chain(EARNED).flat_map(lint).collect();
         assert!(bad.is_empty(), "{}", bad.join("\n"));
+    }
+
+    #[test]
+    fn conde0_is_the_default() {
+        assert_eq!(Theme::default().c.name, "CONDE0");
+        assert_eq!(named(None).name, "CONDE0");
+        assert_eq!(parse_palette("", "Blank").unwrap().bg, CONDE0.bg);
     }
 }

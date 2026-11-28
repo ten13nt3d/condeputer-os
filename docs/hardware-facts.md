@@ -78,7 +78,7 @@ From M5's documentation and device tree (Sources, below), not measured.
   names it `eth0` (`50-gh0st-lan.link`), stock's name, which stock apps
   look for: the address and the lease now stay the same across plugs and
   boots.
-- First boot of the Gh0st OS image (kernel `6.18.60+rpt-rpi-v8`, stock
+- First boot of the Condeputer OS image (kernel `6.18.60+rpt-rpi-v8`, stock
   firmware), read off the card: userspace in 6.5 s, 9.3 s in all.
   vc4 takes DRM minor 0, the panel minor 1 at 8.5 s; `fb_load` waits for
   `/dev/dri/card1` and shows the logo at 9.0 s. The keyboard, battery,
@@ -110,7 +110,7 @@ From M5's documentation and device tree (Sources, below), not measured.
   Its M5 panel module is the newest M5 version: the sysfs reset is in, and
   there is no TE code (M5 turned TE off on 2026-09-23 "until timing is
   verified"). That file is unchanged through `a3fd3e8` (2026-11-19), which the
-  official 2026-11-19 image and Gh0st OS build from. Our driver started from it.
+  official 2026-11-19 image and Condeputer OS build from. Our driver started from it.
 - The init file sets MADCTL 0xA0 (MV|MY): the panel refreshes across the
   landscape rows. gh0st's driver (`os/kernel/panel-mipi-dbi-m`) sends along
   the scan lines with MADCTL 0x90 and runs the panel at 50.6 Hz.
@@ -219,7 +219,7 @@ From M5's documentation and device tree (Sources, below), not measured.
   notification as a toast. Settings, Store, Terminal, Updates, Files,
   Camera, Weather and Music all start as before.
 
-## Gh0st OS memory
+## Condeputer OS memory
 
 On the release image after setup, idle on home, Wi-Fi up, read over SSH.
 
@@ -363,7 +363,7 @@ averaged over 10 to 20 s. Each change was reverted after its run.
   user, gives the same 212 mA. Wi-Fi off in the dark at 1 min blocked the
   radio 61 s into the dark, through `nmcli` from the shell's unit. The wake
   turning it back on is not yet checked on the device.
-- After a restart of Gh0st OS the Ethernet chip reads `power/control=auto`
+- After a restart of Condeputer OS the Ethernet chip reads `power/control=auto`
   from the image's rule, the hub and root hub are suspended, and dwc2 fired
   no IRQ in 10 s.
 - A USB stick in the USB-A port sits under `usb1/1-1/1-1.2` in sysfs, on
@@ -395,7 +395,7 @@ difference.
 
 ## Sound of a paused app
 
-Stock Music playing, then paused from the switcher, on Gh0st OS with the charger
+Stock Music playing, then paused from the switcher, on Condeputer OS with the charger
 in, so no current figures. Wakeups a second over 20 s of PipeWire's threads
 (its and pipewire-pulse's data loops, pipewire-pulse's main loop) and
 schedutil's `sugov` thread, which follow the screen less than the system

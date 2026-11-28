@@ -1,4 +1,4 @@
-# Building the Gh0st OS image
+# Building the Condeputer OS image
 
 The image is Debian 13 trixie arm64, built from pinned inputs in a container.
 Debian, because every CardputerZero app is an arm64 deb built for trixie.
@@ -344,7 +344,7 @@ SSH host keys made on first start is a device test.
 
 ## Numbers
 
-| | Stock M5 image | Gh0st OS release |
+| | Stock M5 image | Condeputer OS release |
 |---|---|---|
 | Packages | 1699 | 690 |
 | Installed | 5.1 GB `/usr` | 1248 MB |

@@ -69,7 +69,7 @@ pub struct Updates {
     phase: u8,
     segment: Option<Timer>,
     watch: Option<(gh0st_core::status::Watch, Watch)>,
-    /// `systemctl --user` steps of a Gh0st restart.
+    /// `systemctl --user` steps of a Condeputer restart.
     shell_jobs: Vec<Job>,
     h24: bool,
 }
@@ -186,7 +186,7 @@ impl Updates {
         let mut line = format!("{} to download.", update::size_text(st.download()));
         match st.needs() {
             Restart::Device => line.push_str(" The device restarts at the end."),
-            Restart::Shell => line.push_str(" Gh0st restarts at the end."),
+            Restart::Shell => line.push_str(" Condeputer restarts at the end."),
             Restart::None => {}
         }
         cx.ask(ASK_INSTALL, Dialog::confirm(&title, &line).yes("install"));
@@ -553,7 +553,7 @@ impl Page for Updates {
                         "gh0st.service",
                     ]));
                 } else if code != Some(0) {
-                    cx.toast_tone(Tone::Critical, "Couldn't restart Gh0st");
+                    cx.toast_tone(Tone::Critical, "Couldn't restart Condeputer");
                 }
             }
             return;
@@ -682,8 +682,8 @@ impl Page for Updates {
                 let (note, key) = match r {
                     Restart::Device => ("Restart to start the new system", "restart"),
                     _ => (
-                        "Restarting Gh0st closes open apps\nand locks the screen",
-                        "restart Gh0st",
+                        "Restarting Condeputer closes open apps\nand locks the screen",
+                        "restart Condeputer",
                     ),
                 };
                 ui.notice(

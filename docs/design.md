@@ -68,8 +68,8 @@ bars thin and match it where it counts: the same keys do the same things.
 
 Apps never pick colours. They name a role and the palette fills it, so every
 palette works and an app looks like the rest of the device. The built-ins are
-Mint, Nord and Paper, and the popular schemes: Catppuccin Mocha and Latte,
-Dracula, Gruvbox Dark and Light, Rosé Pine and Rosé Pine Dawn, Solarized
+CONDE0, Mint, Nord and Paper, and the popular schemes: Catppuccin Mocha and
+Latte, Dracula, Gruvbox Dark and Light, Rosé Pine and Rosé Pine Dawn, Solarized
 Light and Tokyo Night. Each keeps its upstream colours, except a role moved a
 step to pass the contrast rules below; the source says which. One more,
 Phantom, is earned: finishing setup's training unlocks it (`theme::EARNED`).
@@ -127,7 +127,7 @@ accent_fg = #2e3440
 tint1 = #f0a35e
 ```
 
-`base` picks the built-in to start from, by its name in any case, Mint if
+`base` picks the built-in to start from, by its name in any case, CONDE0 if
 left out. Every role it does not set keeps the base's. The roles are the table above: `bg surface border
 fg muted accent accent_fg info ok warning critical`, `tint1` to `tint6`, and
 the terminal's `ansi0` to `ansi15` (black, red, green, yellow, blue, magenta,
@@ -137,7 +137,7 @@ rest.
 A scheme whose text would not read is refused: `fg` under 4.5:1 on `bg` or
 3:1 on `surface`, or `accent_fg` under 3:1 on `accent`. A refused file is
 left out of the list, and if `gh0st.palette` names it, the device stays on
-Mint. Aim for the built-ins' rules above, so hints and tones read too. A
+CONDE0. Aim for the built-ins' rules above, so hints and tones read too. A
 built-in's name is taken: a file called `Dracula.palette` never shows.
 
 Apps load a scheme when its name is picked. After editing the one in use,
@@ -556,7 +556,7 @@ is a held chip, as All in the switcher: every app closes first. A tap says
 to hold it, and Esc cancels. A tap of Esc on home says "Hold Esc for power".
 There is no Off: the side switch powers off, through a full shutdown. While
 the system goes down, restarting or shutting down, the screen shows the mark,
-"Gh0st OS" and which it is. A flat battery shuts down with the power still
+"Condeputer OS" and which it is. A flat battery shuts down with the power still
 on, so that screen also asks for the switch.
 
 ![The switcher](design/37-switcher.png)

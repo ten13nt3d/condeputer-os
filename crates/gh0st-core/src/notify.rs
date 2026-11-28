@@ -11,7 +11,7 @@
 //!
 //! ```text
 //! title=12 updates ready
-//! body=Gh0st 0.5, 3 security fixes
+//! body=Condeputer 0.5, 3 security fixes
 //! tone=info
 //! time=1795000000
 //! open=update
@@ -455,7 +455,7 @@ mod tests {
             app: "gh0st-update".into(),
             tag: "updates".into(),
             title: "12 updates ready".into(),
-            body: "Gh0st 0.5\nand more".into(),
+            body: "Condeputer 0.5\nand more".into(),
             tone: Tone::Info,
             time: 1_795_000_000,
             open: "update".into(),
@@ -464,7 +464,7 @@ mod tests {
             ..Notice::default()
         };
         let back = Notice::parse(&n.id(), &n.text(), true).unwrap();
-        assert_eq!(back.body, "Gh0st 0.5 and more");
+        assert_eq!(back.body, "Condeputer 0.5 and more");
         assert_eq!(
             back,
             Notice {

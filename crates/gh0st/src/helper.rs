@@ -1468,7 +1468,7 @@ fn set_channel(edge: bool) -> Result<(), String> {
     }
     let stable =
         std::fs::read_to_string(STABLE_SOURCES).map_err(|e| format!("{STABLE_SOURCES}: {e}"))?;
-    let text = edge_sources(&stable).ok_or("the Gh0st OS source has no Suites line")?;
+    let text = edge_sources(&stable).ok_or("the Condeputer OS source has no Suites line")?;
     write_conf(EDGE_SOURCES, &text)
 }
 
@@ -1981,7 +1981,7 @@ mod tests {
 
     #[test]
     fn edge_is_the_stable_source_with_its_suite_swapped() {
-        let stable = "# Gh0st OS\nTypes: deb\nURIs: https://x/apt\nSuites: stable\nComponents: main\nSigned-By: /k.pgp\n";
+        let stable = "# Condeputer OS\nTypes: deb\nURIs: https://x/apt\nSuites: stable\nComponents: main\nSigned-By: /k.pgp\n";
         let edge = edge_sources(stable).unwrap();
         assert!(edge.contains("URIs: https://x/apt\nSuites: edge\nComponents: main\n"));
         assert!(!edge.contains("stable"));

@@ -8,7 +8,7 @@ Depends: gh0st (>= @GH0ST_VERSION@), libstdc++6, libjpeg62-turbo,
  libavformat61, libavcodec61, libavutil59, libswscale8, libswresample5, libpulse0,
  libwebp7, libwebpdemux2, libavfilter10, libass9, libheif1, libheif-plugin-ffmpegdec,
  libraw23
-Description: the Gh0st OS pictures, video and music app
+Description: the Condeputer OS pictures, video and music app
  Media shows pictures, plays video and music, and browses them as a
  gallery. gh0st-mediad, its helper, decodes: ffmpeg's libraries for most
  formats, libheif for phone photos, LibRaw for camera RAW, libwebpdemux for

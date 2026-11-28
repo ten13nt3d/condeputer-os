@@ -205,7 +205,7 @@ for s in "${suites[@]}"; do
         echo "Architectures: $arch"
         echo "Components: main"
         echo "Acquire-By-Hash: yes"
-        echo "Description: Gh0st OS $s"
+        echo "Description: Condeputer OS $s"
         echo "SHA256:"
         for f in Packages Packages.xz; do
             p=$dir/$f
@@ -234,8 +234,8 @@ gpg --batch --export --export-options export-minimal "$fpr" > "$site/gh0st-archi
 cat > "$site/index.html" <<EOF
 <!doctype html>
 <meta charset="utf-8">
-<title>Gh0st OS apt</title>
-<p>The Gh0st OS apt repo, for the CardputerZero. Suites: stable, edge.</p>
+<title>Condeputer OS apt</title>
+<p>The Condeputer OS apt repo, for the CardputerZero. Suites: stable, edge.</p>
 <p>Signing key <a href="gh0st-archive-keyring.pgp">gh0st-archive-keyring.pgp</a>,
 fingerprint <code>$fpr</code>.</p>
 EOF

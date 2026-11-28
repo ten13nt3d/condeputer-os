@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds Gh0st OS in the build container. Same on the Mac and on CI.
+# Builds Condeputer OS in the build container. Same on the Mac and on CI.
 #   os/build.sh fetch             download and verify the pinned inputs
 #   os/build.sh debs              build our packages
 #   os/build.sh camd              the camera helper alone, into os/out/camd

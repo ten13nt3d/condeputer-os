@@ -46,7 +46,7 @@ real thing from the first key:
   Enter next".
 - Fn+H lists every key on the step, as everywhere.
 
-**Welcome.** The mark, "Welcome to Gh0st OS", and "We know nothing about you. Let's keep
+**Welcome.** The mark, "Welcome to Condeputer OS", and "We know nothing about you. Let's keep
 it that way." A key pill, "Enter take the training", names the way on, and 6 has a Skip
 chip. Esc goes back to the notice when there is one.
 

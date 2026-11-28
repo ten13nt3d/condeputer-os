@@ -25,7 +25,7 @@ Then, in the repo's settings, Pages > Source: GitHub Actions. The
 `github-pages` environment deploys from `dev` (edge) and `v*` tags (stable).
 
 Commit `os/repo/gh0st-archive-keyring.pgp`. Images built before it
-exists have no Gh0st OS source (`os/packages/gh0st-base/stage.sh`).
+exists have no Condeputer OS source (`os/packages/gh0st-base/stage.sh`).
 
 ## By hand
 

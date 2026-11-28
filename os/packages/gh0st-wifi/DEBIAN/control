@@ -1,11 +1,11 @@
 Package: gh0st-wifi
 Version: @WIFI_VERSION@
 Architecture: all
-Maintainer: Gh0st OS <15324879+therezor@users.noreply.github.com>
+Maintainer: Condeputer OS <15324879+therezor@users.noreply.github.com>
 Section: kernel
 Priority: optional
 Depends: udev, systemd
-Description: Wi-Fi for Gh0st OS: the built-in chip's fixes, USB firmware
+Description: Wi-Fi for Condeputer OS: the built-in chip's fixes, USB firmware
  The built-in BCM43439 can fail its firmware download at boot ("Downloaded
  RAM image is corrupted"), and brcmfmac then lets the chip go. A udev rule
  binds it again, at most twice a boot.

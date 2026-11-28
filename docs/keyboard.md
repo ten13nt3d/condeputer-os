@@ -129,7 +129,7 @@ per node and tries again every 4 ms, only while reports wait.
 | not attached, with the hub on the bus | Set the side switch to Slave |
 | anything else | Plug into a computer or phone |
 
-The gadget is `1d6b:0104`, "Gh0st Keyboard" by "Gh0st", serial `gh0st`:
+The gadget is `1d6b:0104`, "Condeputer Keyboard" by "Condeputer", serial `gh0st`:
 nothing in it names the device or its owner.
 
 A Mac shows its Keyboard Setup Assistant for the gadget, as for any USB

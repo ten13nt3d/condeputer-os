@@ -65,7 +65,7 @@ entry it can't read: see Left out, below. It does not judge what an app
 does.
 
 - **An app whose dependencies can't be met is listed.** Its install fails
-  before anything changes, and the Store says it needs a package Gh0st OS
+  before anything changes, and the Store says it needs a package Condeputer OS
   lacks. apt's own words are in the engine's `state` (`detail`).
 - **A name is only a name.** An app named like a Debian package, such as
   `loki`, is listed as a plain app. Before an install or Update all, the
@@ -232,7 +232,7 @@ The engine reads `job` once and deletes it. The password has the helper's
   failure), must match the catalog's SHA-256 and, by `dpkg-deb -f`, its
   package and version. Then `apt-get -s install --no-remove ./<sha256>.deb`
   checks dependencies and space, and the real run follows. An app whose
-  install would upgrade a Gh0st OS package waits: "Update Gh0st OS
+  install would upgrade a Condeputer OS package waits: "Update Condeputer OS
   first", since Updates installs the system as a whole. Old lists are
   fetched again when a dependency is missing. The deb is deleted after.
 - **Remove.** Only an app the catalog lists, and only when apt's simulation
@@ -283,7 +283,7 @@ all, Refresh, Download from (Auto, GitHub, China; `gh0st.store.mirror`;
 the list and its pictures too, from the next refresh) and Categories as.
 Help opens with an About section that says the Store lists every app in
 M5's catalog, read straight from M5, that each download must match M5's
-SHA-256, that Gh0st doesn't review them, and that each runs in its own
+SHA-256, that Condeputer doesn't review them, and that each runs in its own
 sandbox. Auto picks China's mirror in a Chinese time zone, as M5's Store
 does, with no network call.
 

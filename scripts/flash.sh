@@ -1,5 +1,5 @@
 #!/bin/sh
-# Writes a Gh0st OS image to an SD card on macOS. Destroys what is on it.
+# Writes a Condeputer OS image to an SD card on macOS. Destroys what is on it.
 #   scripts/flash.sh os/out/gh0st-release-YYYYMMDD.img.xz /dev/diskN
 # Find N with `diskutil list`: the card is the external, physical disk.
 set -eu

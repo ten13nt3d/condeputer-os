@@ -1,5 +1,5 @@
 # Device access that raspberrypi-sys-mods gives on Raspberry Pi OS, which
-# Gh0st OS doesn't install.
+# Condeputer OS doesn't install.
 
 # VideoCore: vcgencmd, the camera ISP and codecs.
 KERNEL=="vcio_gencmd|vcio_crypto|vchiq|vcsm-cma", GROUP="video", MODE="0660"

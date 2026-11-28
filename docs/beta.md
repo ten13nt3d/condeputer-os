@@ -1,6 +1,6 @@
-# Gh0st OS beta: notes for testers
+# Condeputer OS beta: notes for testers
 
-Gh0st OS for the M5Stack CardputerZero. This is a beta build. It is ready to
+Condeputer OS for the M5Stack CardputerZero. This is a beta build. It is ready to
 use every day, but it can still break. Apps built on SDK v1 keep working.
 Flashing it erases the card.
 
@@ -40,7 +40,7 @@ scripts/flash.sh gh0st-release-DATE.img.xz /dev/diskN
 
 ## First boot
 
-Put the card in and power on. The Gh0st OS mark shows, then setup, within
+Put the card in and power on. The Condeputer OS mark shows, then setup, within
 about 15 seconds. On the first boot the device grows its one partition to
 fill the card. Cards flashed with an early alpha keep a separate home
 partition: reflash to get the space (back up your home folder first).
@@ -93,7 +93,7 @@ the notification or from home. An update keeps your files and settings; only a
 new flash erases the card.
 
 To try what comes next before a release, pick Settings > System > Updates >
-Channel > Edge. Or flash the **Gh0st OS test build** from the releases page.
+Channel > Edge. Or flash the **Condeputer OS test build** from the releases page.
 Both follow the `dev` branch, and both can break.
 
 ## Report a bug

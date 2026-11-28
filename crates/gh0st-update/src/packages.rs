@@ -167,7 +167,7 @@ impl Page for Details {
         ui.readout("Version", &words::versions(p));
         ui.readout("Download", &update::size_text(p.size));
         let from = match p.group {
-            Group::Gh0st => "Gh0st OS",
+            Group::Gh0st => "Condeputer OS",
             Group::Security => "Debian security",
             Group::System => "Debian",
         };
@@ -180,7 +180,7 @@ impl Page for Details {
 fn after(r: Restart) -> &'static str {
     match r {
         Restart::Device => "The device restarts",
-        Restart::Shell => "Gh0st restarts",
+        Restart::Shell => "Condeputer restarts",
         Restart::None => "Nothing",
     }
 }

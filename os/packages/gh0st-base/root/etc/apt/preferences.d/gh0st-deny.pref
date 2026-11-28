@@ -1,4 +1,4 @@
-Explanation: Gh0st OS leaves these out on purpose: phone-home, resident
+Explanation: Condeputer OS leaves these out on purpose: phone-home, resident
 Explanation: daemons that wake at idle, or a boot path we don't use.
 Explanation: udisks2 is out of the image but not pinned: a Store app that
 Explanation: writes disks (USB Imager) brings it.

@@ -190,7 +190,7 @@ fn u_current(t: &Theme) -> Canvas {
         icon: "circle-check",
         tone: Some(Tone::Ok),
         text: "Up to date",
-        note: "Gh0st 0.5 · Stable\nChecked today at 09:12",
+        note: "Condeputer 0.5 · Stable\nChecked today at 09:12",
         keys: &keys,
     };
     app_message(t, &m, [NONE, NONE, NONE, NONE, menu()])
@@ -202,7 +202,7 @@ fn u_available(t: &Theme) -> Canvas {
         icon: "download",
         tone: Some(Tone::Info),
         text: "12 updates · 34 MB",
-        note: "Gh0st 0.5, 3 security fixes, new kernel\nRestarts when done",
+        note: "Condeputer 0.5, 3 security fixes, new kernel\nRestarts when done",
         keys: &keys,
     };
     app_message(
@@ -235,10 +235,10 @@ fn u_available_list(t: &Theme) -> Canvas {
             row(
                 "gh0st-components",
                 a,
-                "Gh0st OS",
+                "Condeputer OS",
                 Trailing::Tag("2", Tone::Info),
             ),
-            "Gh0st 0.4.1 → 0.5.0, kernel 6.12.50",
+            "Condeputer 0.4.1 → 0.5.0, kernel 6.12.50",
         ),
         (
             row("shield", t.c.ok, "Security", Trailing::Tag("3", Tone::Ok)),
@@ -368,12 +368,12 @@ fn u_done(t: &Theme) -> Canvas {
 }
 
 fn u_done_shell(t: &Theme) -> Canvas {
-    let keys = hints(&[("Enter", "restart Gh0st"), ("Esc", "later")]);
+    let keys = hints(&[("Enter", "restart Condeputer"), ("Esc", "later")]);
     let m = Message {
         icon: "circle-check",
         tone: Some(Tone::Ok),
-        text: "Gh0st 0.5 installed",
-        note: "Restarting Gh0st closes open apps\nand locks the screen",
+        text: "Condeputer 0.5 installed",
+        note: "Restarting Condeputer closes open apps\nand locks the screen",
         keys: &keys,
     };
     app_message(t, &m, [NONE, NONE, NONE, NONE, menu()])
@@ -450,7 +450,7 @@ fn u_list(t: &Theme) -> Canvas {
     let mut c = frame(t);
     widgets::status_bar(&mut c, t, &sub("list", "Packages", "Updates"));
     let mut y = 20;
-    widgets::section(&mut c, t, Rect::new(6, y, 300, 15), "Gh0st OS");
+    widgets::section(&mut c, t, Rect::new(6, y, 300, 15), "Condeputer OS");
     y += 15;
     let g = [
         (
@@ -460,7 +460,7 @@ fn u_list(t: &Theme) -> Canvas {
                 "gh0st",
                 Trailing::Value("4.1 MB"),
             ),
-            "0.4.1 → 0.5.0 · restarts Gh0st",
+            "0.4.1 → 0.5.0 · restarts Condeputer",
         ),
         (
             row(
@@ -510,14 +510,14 @@ fn u_detail(t: &Theme) -> Canvas {
         &mut c,
         t,
         Rect::new(15, b.y + 4, b.w - 30, 36),
-        "The Gh0st OS shell and Settings.",
+        "The Condeputer OS shell and Settings.",
         t.c.fg,
     );
     let rows = [
         ("Version", "0.4.1 → 0.5.0"),
         ("Download", "4.1 MB"),
-        ("From", "Gh0st OS stable"),
-        ("After", "Gh0st restarts"),
+        ("From", "Condeputer OS stable"),
+        ("After", "Condeputer restarts"),
     ];
     for (i, (k, v)) in rows.iter().enumerate() {
         widgets::readout(
@@ -924,7 +924,7 @@ const NOTICES: [Notice; 3] = [
     Notice {
         icon: APP_ICON,
         title: "12 updates ready",
-        note: "Gh0st 0.5, 3 security fixes · 34 MB",
+        note: "Condeputer 0.5, 3 security fixes · 34 MB",
         age: "5 min",
     },
     Notice {
@@ -1117,7 +1117,7 @@ fn main() {
         ("u08-done", "done: Enter restarts the device", u_done, false),
         (
             "u09-done-shell",
-            "done, only Gh0st changed",
+            "done, only Condeputer changed",
             u_done_shell,
             false,
         ),

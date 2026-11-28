@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **CONDE0.** Pure black, mint and FUI electric blue, matching the boot splash
+  and the HUD. It is the default. The old forest palette is now **Bosque**, a
+  selectable preset.
+
 ## v0.7.2 beta
 
 - 🔑 **Apps can use root, with your password.** When an app runs `sudo`, you
@@ -126,7 +132,7 @@
 ## v0.5.1 beta
 
 - 🔐 **Apps that need root open again.** RaspyJack and apps like it ask
-  for your password on Gh0st's own screen. Or let one run as root without
+  for your password on Condeputer's own screen. Or let one run as root without
   asking, as on stock firmware: the Store asks when you install it, and
   Settings > Apps can take it back.
 - 💻 **Terminal.** Tap Esc for its menu, and select text to copy with

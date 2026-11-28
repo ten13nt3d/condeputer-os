@@ -1,16 +1,17 @@
 <div align="center">
 
-# 👻 Gh0st OS
+# Condeputer OS
 
 **A lean, private OS for the M5Stack CardputerZero.**
 Faster than stock, private by default, and every CardputerZero app still runs.
+A fork of Gh0st OS, with CONDE0 as the default palette.
 
 [⬇️ Download v0.7.2 beta](https://github.com/therezor/CardPuterZeroOS/releases/tag/v0.7.2) ·
 [⚡ Flash in 5 minutes](#-flash-it) ·
 [🧪 Tester notes](docs/beta.md) ·
 [📝 Changelog](CHANGELOG.md)
 
-<img src="docs/screenshots/home.png" width="640" alt="The Gh0st OS home screen on a CardputerZero">
+<img src="docs/screenshots/home.png" width="640" alt="The Condeputer OS home screen on a CardputerZero">
 
 </div>
 
@@ -34,8 +35,9 @@ media keys and USB webcams. All of it: [CHANGELOG.md](CHANGELOG.md).
 🎨 **A look made for 320x170.** Small text is Terminus, a pixel font that stays
 sharp on the panel. Icons sit on coloured tiles, and each action sits right
 above the key that runs it. Pick a wallpaper (Aurora, Contour or your own
-photo) and a palette: Mint, Nord, Paper, Catppuccin, Dracula, Gruvbox, Rosé
-Pine, Solarized, Tokyo Night, or [your own](docs/design.md#custom-colour-schemes).
+photo) and a palette: CONDE0, Mint, Nord, Paper, Catppuccin, Dracula, Gruvbox,
+Rosé Pine, Solarized, Tokyo Night, or
+[your own](docs/design.md#custom-colour-schemes).
 
 🔀 **Jump between apps.** Fn+Tab pauses the app in front and shows every open
 app with the memory it uses. Go back to one where you left it, or close it.
@@ -131,7 +133,7 @@ asks.
 
 Measured on a CardputerZero. Stock is the M5Stack image with APPLaunch 0.6.105.
 
-| | Stock | Gh0st OS |
+| | Stock | Condeputer OS |
 |---|---|---|
 | 🧠 Launcher memory | ❌ 9.6 MB | ✅ 2.1 MB |
 | 💤 Launcher CPU, one idle minute | ❌ 5,430 ms | ✅ 0 to 10 ms |
@@ -199,7 +201,7 @@ open an issue with the Build from Settings > About. The
 
 ## 🛠️ For developers
 
-Gh0st OS is Debian 13, built from pinned inputs in a container
+Condeputer OS is Debian 13, built from pinned inputs in a container
 ([docs/image-build.md](docs/image-build.md)). The shell, Settings, the
 terminal, the Store app, Updates, Camera, Files, Text, Media, Keyboard and
 Keyring are Rust. Each is a static binary of 1 to 2 MB with its fonts and

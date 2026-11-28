@@ -11,7 +11,7 @@ Depends: gh0st-panel-modules, xdg-user-dirs, network-manager, wireplumber, pulse
 Provides: applaunch (= 0.6.111)
 Conflicts: applaunch
 Replaces: applaunch
-Description: the Gh0st OS shell and Settings
+Description: the Condeputer OS shell and Settings
  The home screen, switcher and OS bars (gh0st shell), Files (gh0st-files),
  Text (gh0st-text), gh0st open and xdg-open, Settings
  (gh0st-settings), Updates (gh0st-update and the update engine), the

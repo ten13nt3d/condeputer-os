@@ -60,7 +60,7 @@ pub const MIN_BATTERY: u8 = 30;
 pub enum Restart {
     #[default]
     None,
-    /// Gh0st restarts: the shell and Settings run the old binary until then.
+    /// Condeputer restarts: the shell and Settings run the old binary until then.
     Shell,
     /// The device restarts: the kernel, libc, systemd.
     Device,
@@ -615,7 +615,7 @@ mod tests {
                     size: 744_972,
                     group: Group::Gh0st,
                     restart: Restart::Shell,
-                    summary: "Gh0st OS, the CardputerZero shell".into(),
+                    summary: "Condeputer OS, the CardputerZero shell".into(),
                 },
                 Package {
                     name: "gh0st-kernel".into(),

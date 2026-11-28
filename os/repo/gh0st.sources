@@ -1,4 +1,4 @@
-# Gh0st OS: gh0st, the kernel set, and the Raspberry Pi and app debs the
+# Condeputer OS: gh0st, the kernel set, and the Raspberry Pi and app debs the
 # image ships, signed by the Gh0st OS archive key (docs/updates.md).
 # Settings > System > Updates > Channel adds the edge suite beside this one.
 Types: deb

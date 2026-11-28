@@ -474,7 +474,7 @@ fn list_unused(st: &mut State) {
         .collect();
 }
 
-/// `apt-get -s autoremove`, keeping Gh0st OS and the kernel set.
+/// `apt-get -s autoremove`, keeping Condeputer OS and the kernel set.
 fn simulate_autoremove() -> Vec<(String, String)> {
     let r = autoremove_sim().and_then(|found| {
         if keep_old_extras(&found) {
@@ -1255,11 +1255,11 @@ fn post_notices(dir: &Path, st: &State) {
         title: "Restart to finish updating".into(),
         body: match st.restart {
             Restart::Device => "The new kernel and system start then".into(),
-            _ => "Gh0st restarts. Open apps close".into(),
+            _ => "Condeputer restarts. Open apps close".into(),
         },
         tone: notify::Tone::Warning,
         // The install's time, as `update::restart_done` counts: the shell
-        // hides it once the device or Gh0st starts after the install, even
+        // hides it once the device or Condeputer starts after the install, even
         // before the engine runs again.
         time: st.installed,
         until: match st.restart {
@@ -1284,11 +1284,11 @@ fn post_notices(dir: &Path, st: &State) {
     }
 }
 
-/// "Gh0st 0.5, 3 security fixes · 34 MB"
+/// "Condeputer 0.5, 3 security fixes · 34 MB"
 fn summary(st: &State) -> String {
     let mut parts = Vec::new();
     if let Some(g) = st.packages.iter().find(|p| p.name == "gh0st") {
-        parts.push(format!("Gh0st {}", short_version(&g.to)));
+        parts.push(format!("Condeputer {}", short_version(&g.to)));
     }
     if st.kernel() {
         parts.push("new kernel".into());
@@ -1421,7 +1421,7 @@ mod tests {
         };
         assert_eq!(
             summary(&st),
-            "Gh0st 0.5.0, new kernel, 2 security fixes · 29 MB"
+            "Condeputer 0.5.0, new kernel, 2 security fixes · 29 MB"
         );
         let small = State {
             packages: vec![pkg("tzdata", Group::System, 300_000)],
