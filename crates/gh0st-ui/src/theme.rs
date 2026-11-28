@@ -463,9 +463,56 @@ pub struct Theme {
     pub f: Fonts,
 }
 
-/// Our own: deep forest, a mint accent.
+/// Our own: pure black, mint accent, FUI electric blue for borders and corner
+/// brackets. Pulled from the 4DAMAKERS Samolevsky FUI kit used across the
+/// CONDE0 HUD and the boot splash. Matches the design taste bar set by
+/// samisabik/cp0-launcher: phosphor-mint on black with a bracket signature,
+/// now with Samolevsky FUI blue secondary and a periwinkle/magenta accent pair.
 pub const CONDE0: Palette = Palette {
     name: "CONDE0",
+    bg: hex("#000000"),
+    surface: hex("#0a2a1a"),
+    fg: hex("#f5f5f5"),
+    muted: hex("#999999"),
+    accent: hex("#03d49c"),
+    accent_fg: hex("#000000"),
+    info: hex("#1e60fe"),
+    warning: hex("#e0b341"),
+    critical: hex("#ff5c5c"),
+    ok: hex("#03d49c"),
+    border: hex("#1e60fe"),
+    tints: [
+        hex("#03d49c"),
+        hex("#1e60fe"),
+        hex("#6986fc"),
+        hex("#f99fb8"),
+        hex("#e0b341"),
+        hex("#ff5c5c"),
+    ],
+    ansi: [
+        hex("#000000"),
+        hex("#ff5c5c"),
+        hex("#03d49c"),
+        hex("#e0b341"),
+        hex("#1e60fe"),
+        hex("#f99fb8"),
+        hex("#6986fc"),
+        hex("#f5f5f5"),
+        hex("#5a5a5a"),
+        hex("#ff8f96"),
+        hex("#72f0b8"),
+        hex("#f5d88a"),
+        hex("#8cc4f5"),
+        hex("#fcc9d6"),
+        hex("#a4b6fd"),
+        hex("#ffffff"),
+    ],
+};
+
+/// The original deep-forest CONDE0, kept as a selectable preset. Softer than
+/// the brand, less neon, more at-rest. `gh0st.palette = bosque` picks it.
+pub const BOSQUE: Palette = Palette {
+    name: "Bosque",
     bg: hex("#0a0f0c"),
     surface: hex("#14261e"),
     fg: hex("#e6f5ec"),
@@ -1075,6 +1122,7 @@ pub const TOKYO_NIGHT: Palette = Palette {
 /// colours except where a role moved to pass the contrast rules; those say so.
 pub const PALETTES: &[Palette] = &[
     CONDE0,
+    BOSQUE,
     MINT,
     NORD,
     PAPER,
