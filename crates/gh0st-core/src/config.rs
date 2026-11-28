@@ -136,6 +136,8 @@ pub mod key {
     pub const ANIMATIONS: &str = "gh0st.animations";
     /// System sounds: the shell's ticks and chimes, and the ones apps ask for.
     pub const SOUNDS: &str = "gh0st.sounds";
+    /// A tick on every accepted key press. The master sounds toggle covers it too.
+    pub const KEYCLICK: &str = "gh0st.keyclick";
     pub const HOME_LAYOUT: &str = "gh0st.home_layout";
     pub const HOME_SORT: &str = "gh0st.home_sort";
     pub const LOCK_PASSWORD: &str = "gh0st.lock.password";
@@ -311,6 +313,10 @@ impl Config {
 
     pub fn drive_automount(&self) -> bool {
         self.get_bool(key::DRIVE_AUTOMOUNT).unwrap_or(true)
+    }
+
+    pub fn keyclick(&self) -> bool {
+        self.get_bool(key::KEYCLICK).unwrap_or(true)
     }
 
     pub fn dark_secs(&self) -> i64 {

@@ -4503,6 +4503,18 @@ impl Shell {
         }
     }
 
+    /// A tick for a single accepted key press. Held repeats and releases
+    /// stay quiet, and so do modifiers alone.
+    fn keyclick(&mut self, k: &Key) {
+        if !self.config.keyclick() {
+            return;
+        }
+        let Some(s) = keyclick_sound(k) else {
+            return;
+        };
+        self.sound(s);
+    }
+
     /// A sound an app asked for: the app checked the setting, which the
     /// shell reads again only once the app leaves the front.
     fn app_sound(&mut self, s: Sound) {
@@ -4661,6 +4673,7 @@ impl Shell {
             self.last_input = now;
             self.undim();
         }
+        self.keyclick(&k);
         if self.app_front() {
             self.app_key(&k);
             return;
@@ -7688,6 +7701,23 @@ fn save_screenshot(c: &Canvas) -> std::io::Result<PathBuf> {
     Ok(path)
 }
 
+/// The tick a key press earns: Enter chooses, Esc goes back, the rest tick.
+/// None for a release, a held repeat (it would run every 30 ms), or a bare
+/// modifier. Action chimes (`Sound::Open`, `Unlock`, `Warn` and the rest)
+/// are the caller's; this is the keyboard's own feedback.
+fn keyclick_sound(k: &Key) -> Option<Sound> {
+    if k.state != State::Press || k.is_modifier() {
+        return None;
+    }
+    Some(if k.is(code::ENTER) {
+        Sound::Select
+    } else if k.is(code::ESC) {
+        Sound::Back
+    } else {
+        Sound::Move
+    })
+}
+
 /// "Volume: 0.40 [MUTED]" from `wpctl get-volume`, as (percent, muted). A
 /// warning may come first (rtkit, on stderr).
 fn parse_volume(s: &str) -> Option<(u8, bool)> {
@@ -7830,6 +7860,40 @@ mod tests {
             ),
             "an SDK app from the Store keeps a tint"
         );
+    }
+
+    #[test]
+    fn keyclick_picks_select_for_enter_back_for_esc_move_for_the_rest() {
+        let press = |code, ch| Key {
+            code,
+            state: State::Press,
+            ch,
+            text: ch,
+            shift: false,
+            ctrl: false,
+            alt: false,
+            fn_: false,
+        };
+        assert_eq!(keyclick_sound(&press(code::ENTER, None)), Some(Sound::Select));
+        assert_eq!(keyclick_sound(&press(code::ESC, None)), Some(Sound::Back));
+        assert_eq!(keyclick_sound(&press(code::UP, None)), Some(Sound::Move));
+        assert_eq!(
+            keyclick_sound(&press(30, Some('a'))),
+            Some(Sound::Move),
+            "a letter clicks"
+        );
+        let mut held = press(code::UP, None);
+        held.state = State::Repeat;
+        assert_eq!(keyclick_sound(&held), None, "a held repeat is silent");
+        let mut up = press(code::UP, None);
+        up.state = State::Release;
+        assert_eq!(keyclick_sound(&up), None, "a release is silent");
+        assert_eq!(
+            keyclick_sound(&press(code::LEFTSHIFT, None)),
+            None,
+            "a modifier alone is silent"
+        );
+        assert_eq!(keyclick_sound(&press(code::FN, None)), None);
     }
 
     #[test]

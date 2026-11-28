@@ -358,6 +358,12 @@ impl Key {
     pub fn is(&self, code: u16) -> bool {
         self.code == code
     }
+
+    /// Shift, Ctrl, Alt, Caps, Fn and Sym on their own, so a keyclick does
+    /// not fire for a held modifier.
+    pub fn is_modifier(&self) -> bool {
+        is_modifier(self.code)
+    }
 }
 
 pub struct Keyboard {
