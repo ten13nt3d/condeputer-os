@@ -68,7 +68,7 @@ bars thin and match it where it counts: the same keys do the same things.
 
 Apps never pick colours. They name a role and the palette fills it, so every
 palette works and an app looks like the rest of the device. The built-ins are
-CONDE0, Mint, Nord and Paper, and the popular schemes: Catppuccin Mocha and
+CONDE0, Bosque, Mint, Nord and Paper, and the popular schemes: Catppuccin Mocha and
 Latte, Dracula, Gruvbox Dark and Light, Rosé Pine and Rosé Pine Dawn, Solarized
 Light and Tokyo Night. Each keeps its upstream colours, except a role moved a
 step to pass the contrast rules below; the source says which. One more,

@@ -35,7 +35,7 @@ media keys and USB webcams. All of it: [CHANGELOG.md](CHANGELOG.md).
 🎨 **A look made for 320x170.** Small text is Terminus, a pixel font that stays
 sharp on the panel. Icons sit on coloured tiles, and each action sits right
 above the key that runs it. Pick a wallpaper (Aurora, Contour or your own
-photo) and a palette: CONDE0, Mint, Nord, Paper, Catppuccin, Dracula, Gruvbox,
+photo) and a palette: CONDE0, Bosque, Mint, Nord, Paper, Catppuccin, Dracula, Gruvbox,
 Rosé Pine, Solarized, Tokyo Night, or
 [your own](docs/design.md#custom-colour-schemes).
 

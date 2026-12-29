@@ -20,7 +20,10 @@ pub enum Kind {
     SlideDown,
     /// Zoom around a focal pixel in the `to` canvas, so an app opens
     /// from the tile the user pressed instead of the middle.
-    Zoom { fx: i32, fy: i32 },
+    Zoom {
+        fx: i32,
+        fy: i32,
+    },
     Fade,
 }
 
@@ -185,7 +188,7 @@ fn fade(out: &mut Canvas, from: &Canvas, to: &Canvas, p: f32) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::color::{rgb, Color};
+    use crate::color::{Color, rgb};
 
     fn solid(w: i32, h: i32, c: Color) -> Canvas {
         let mut canvas = Canvas::new(w, h);

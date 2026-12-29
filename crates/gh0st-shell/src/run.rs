@@ -7874,7 +7874,10 @@ mod tests {
             alt: false,
             fn_: false,
         };
-        assert_eq!(keyclick_sound(&press(code::ENTER, None)), Some(Sound::Select));
+        assert_eq!(
+            keyclick_sound(&press(code::ENTER, None)),
+            Some(Sound::Select)
+        );
         assert_eq!(keyclick_sound(&press(code::ESC, None)), Some(Sound::Back));
         assert_eq!(keyclick_sound(&press(code::UP, None)), Some(Sound::Move));
         assert_eq!(
